@@ -1,0 +1,31 @@
+[package]
+name = "f4-windows"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "F4: the tray app for Windows and Linux over the f4 service"
+
+[[bin]]
+name = "F4"
+path = "src/main.rs"
+
+[dependencies]
+global-hotkey = "0.11.0"
+serde_json = "1"
+tao = "0.38.0"
+tray-icon = "0.28.0"
+wry = "0.58.2"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.101.0", features = ["Win32_Foundation", "Win32_System_Com", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_System_Ole", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging", "Win32_System_SystemServices", "Win32_Security", "Win32_System_Registry", "Win32_Graphics_Gdi", "Win32_System_Com_StructuredStorage"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.19"
+glib = "0.22"
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

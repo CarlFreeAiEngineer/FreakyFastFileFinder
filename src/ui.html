@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F4: Freaky Fast File Finder</title>
+<style>
+  :root { --bg:#fff; --fg:#1b1b1f; --dim:#6b6f76; --line:#e6e7ea; --sel:#dbe9ff; --hit:#ffe58a; --bar:#f5f6f8; --accent:#0a66d8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17181b; --fg:#e7e8ea; --dim:#8d9199; --line:#2a2c31; --sel:#1f3a63; --hit:#6b5800; --bar:#1f2024; --accent:#6aa9ff; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: var(--bg); color: var(--fg);
+         font: 13px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; gap: 10px; align-items: center; padding: 8px 10px; background: var(--bar); border-bottom: 1px solid var(--line); }
+  #q { flex: 1; font: inherit; font-size: 16px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px;
+       background: var(--bg); color: var(--fg); outline: none; }
+  #q:focus { border-color: var(--accent); }
+  label { color: var(--dim); white-space: nowrap; user-select: none; cursor: pointer; }
+  #wrap { flex: 1; overflow: auto; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th { position: sticky; top: 0; background: var(--bar); text-align: left; font-weight: 600; padding: 5px 10px;
+       border-bottom: 1px solid var(--line); cursor: pointer; user-select: none; white-space: nowrap; }
+  td { padding: 3px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  tr.sel td { background: var(--sel); }
+  td.p { color: var(--dim); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  col.c1 { width: 34%; } col.c3 { width: 90px; } col.c4 { width: 150px; }
+  mark { background: var(--hit); color: inherit; border-radius: 2px; }
+  .d::before { content: "\1F4C1  "; } .f::before { content: "\1F4C4  "; }
+  footer { display: flex; justify-content: space-between; gap: 16px; padding: 5px 10px; background: var(--bar);
+           border-top: 1px solid var(--line); color: var(--dim); font-variant-numeric: tabular-nums; }
+  #err { color: #d43; }
+  #menu { position: fixed; display: none; min-width: 190px; padding: 4px; background: var(--bg); border: 1px solid var(--line);
+          border-radius: 7px; box-shadow: 0 6px 24px rgba(0,0,0,.25); z-index: 10; user-select: none; }
+  #menu div { padding: 4px 10px; border-radius: 4px; cursor: default; }
+  #menu div:hover { background: var(--accent); color: #fff; }
+  #menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 6px; }
+  #menu span { float: right; margin-left: 24px; opacity: .6; }
+</style>
+</head>
+<body>
+<header>
+  <input id="q" autofocus autocomplete="off" spellcheck="false" placeholder="Type part of a file name">
+  <label title="Look for every word in the whole path, not only the name"><input type="checkbox" id="path"> Match path</label>
+  <label title="Treat what you type as one regular expression"><input type="checkbox" id="re"> Regex</label>
+</header>
+<div id="wrap">
+  <table>
+    <colgroup><col class="c1"><col><col class="c3"><col class="c4"></colgroup>
+    <thead><tr><th data-s="name">Name</th><th data-s="path">Path</th><th data-s="size" class="n">Size</th><th data-s="date" class="n">Date modified</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<footer><span id="count"></span><span id="err"></span><span id="hint">Enter: open &nbsp; Ctrl/Cmd+Enter: show in folder</span></footer>
+<div id="menu">
+  <div data-a="open">Open<span>Enter</span></div>
+  <div data-a="reveal">Open containing folder</div>
+  <hr>
+  <div data-a="copyfile" class="app">Copy<span>Cmd+C</span></div>
+  <div data-a="cutfile" class="app">Cut<span>Cmd+X</span></div>
+  <div data-a="copypath">Copy full path</div>
+  <div data-a="copyname">Copy name</div>
+  <hr>
+  <div data-a="quicklook" id="ql">Quick Look</div>
+  <div data-a="properties" id="props">Properties</div>
+  <div data-a="terminal">Open in Terminal</div>
+  <hr>
+  <div data-a="trash">Move to Trash<span>Delete</span></div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+// Inside the macOS app (F4.app, WebKit) or the Windows and Linux app (F4)
+// the page can hand a real file to the system: to the clipboard, or as a drag
+// to a folder. In a browser it cannot. On Windows the service may run as
+// administrator, so opening things goes through the app, which runs as the
+// user: a file opened from F4 must not open with administrator rights.
+const app = (window.webkit && webkit.messageHandlers && webkit.messageHandlers.f4) ||
+  (window.ipc && { postMessage: m => window.ipc.postMessage(JSON.stringify(m)), win: true });
+// viaApp: the Windows and Linux app, which opens things itself. win: Windows,
+// for its own words (Recycle Bin, Properties is always there).
+const viaApp = !!(app && app.win);
+const win = viaApp && /Win/.test(navigator.platform);
+const PAGE = 200;
+let seq = 0, items = [], total = 0, sel = -1, sort = "", desc = false, busy = false, indexed = 0;
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const size = n => { const u = ["B", "KB", "MB", "GB", "TB"]; let i = 0; while (n >= 1024 && i < 4) { n /= 1024; i++; } return i ? n.toFixed(1) + " " + u[i] : n + " B"; };
+const when = s => new Date(s * 1000).toLocaleString([], { dateStyle: "short", timeStyle: "short" });
+
+function query() {
+  const v = $("#q").value;
+  return $("#re").checked && v ? 'regex:"' + v + '"' : v;
+}
+// Plain words of the query, to mark them in the names.
+function words() {
+  if ($("#re").checked) return [];
+  return $("#q").value.toLowerCase().split(/\s+/).filter(w => w && !/[!*?:"\/\\]/.test(w));
+}
+function mark(name, ws) {
+  const low = name.toLowerCase(), spans = [];
+  if (low.length === name.length) for (const w of ws) { const i = low.indexOf(w); if (i >= 0) spans.push([i, i + w.length]); }
+  if (!spans.length) return esc(name);
+  spans.sort((a, b) => a[0] - b[0]);
+  let out = "", at = 0;
+  for (const [a, b] of spans) { if (a < at) continue; out += esc(name.slice(at, a)) + "<mark>" + esc(name.slice(a, b)) + "</mark>"; at = b; }
+  return out + esc(name.slice(at));
+}
+function row(r, i, ws) {
+  const dir = r.path.slice(0, r.path.length - r.name.length);
+  return `<tr data-i="${i}"><td class="${r.folder ? "d" : "f"}" title="${esc(r.name)}">${mark(r.name, ws)}</td>` +
+    `<td class="p" title="${esc(dir)}">${esc(dir)}</td><td class="n">${r.folder || r.size == null ? "" : size(r.size)}</td><td class="n">${r.modified == null ? "" : when(r.modified)}</td></tr>`;
+}
+async function run(more) {
+  if (more && (busy || items.length >= total)) return;
+  const my = ++seq, offset = more ? items.length : 0;
+  busy = true;
+  const u = `/search?q=${encodeURIComponent(query())}&limit=${PAGE}&offset=${offset}&sort=${sort}&desc=${desc ? 1 : 0}&path=${$("#path").checked ? 1 : 0}`;
+  let r;
+  try { r = await (await fetch(u)).json(); } catch (e) { r = { error: "the f4 service is not answering" }; }
+  if (my !== seq) return;
+  busy = false;
+  if (r.error) { $("#err").textContent = r.error; return; }
+  $("#err").textContent = "";
+  const ws = words();
+  if (!more) { items = []; sel = -1; $("#wrap").scrollTop = 0; }
+  const html = r.results.map((x, i) => row(x, offset + i, ws)).join("");
+  items = items.concat(r.results);
+  total = r.total;
+  if (more) $("#rows").insertAdjacentHTML("beforeend", html); else $("#rows").innerHTML = html;
+  $("#count").textContent = `${total.toLocaleString()} of ${indexed.toLocaleString()} items in ${r.took_ms.toFixed(1)} milliseconds`;
+}
+function pick(i) {
+  const rows = $("#rows").children;
+  if (rows[sel]) rows[sel].classList.remove("sel");
+  sel = Math.max(0, Math.min(items.length - 1, i));
+  if (rows[sel]) { rows[sel].classList.add("sel"); rows[sel].scrollIntoView({ block: "nearest" }); }
+  // The keyboard now belongs to the list, not the search box: Delete acts
+  // on the picked file, and cannot be a slip while editing the words.
+  $("#q").blur();
+}
+function open(i, reveal) {
+  if (!items[i]) return;
+  if (viaApp) { app.postMessage({ op: reveal ? "reveal" : "open", path: items[i].path }); return; }
+  fetch("/open", { method: "POST", body: JSON.stringify({ path: items[i].path, reveal }) });
+}
+$("#q").addEventListener("input", () => run(false));
+$("#path").addEventListener("change", () => run(false));
+$("#re").addEventListener("change", () => run(false));
+$("#wrap").addEventListener("scroll", e => { const w = e.target; if (w.scrollTop + w.clientHeight > w.scrollHeight - 600) run(true); });
+document.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
+  const s = th.dataset.s;
+  if (sort === s) { if (desc) { sort = ""; desc = false; } else desc = true; } else { sort = s; desc = false; }
+  document.querySelectorAll("th").forEach(t => t.textContent = t.textContent.replace(/ [▲▼]$/, ""));
+  if (sort) th.textContent += desc ? " ▼" : " ▲";
+  run(false);
+}));
+$("#rows").addEventListener("click", e => { const tr = e.target.closest("tr"); if (tr) pick(+tr.dataset.i); });
+$("#rows").addEventListener("dblclick", e => { const tr = e.target.closest("tr"); if (tr) open(+tr.dataset.i, e.metaKey || e.ctrlKey); });
+// Right-click on a result: a small menu of what can be done with it.
+const menu = $("#menu");
+const hideMenu = () => { menu.style.display = "none"; };
+$("#rows").addEventListener("contextmenu", e => {
+  const tr = e.target.closest("tr");
+  if (!tr) return;
+  e.preventDefault();
+  pick(+tr.dataset.i);
+  menu.style.display = "block";
+  menu.style.left = Math.max(0, Math.min(e.clientX, innerWidth - menu.offsetWidth - 4)) + "px";
+  menu.style.top = Math.max(0, Math.min(e.clientY, innerHeight - menu.offsetHeight - 4)) + "px";
+});
+if (!/Mac/.test(navigator.platform)) {
+  $("#ql").remove();
+  document.querySelectorAll("#menu span").forEach(e => { e.textContent = e.textContent.replace("Cmd+", "Ctrl+"); });
+}
+if (!app) document.querySelectorAll("#menu .app").forEach(d => d.remove());
+if (!viaApp) $("#props").remove();
+if (win) $("#menu [data-a=trash]").firstChild.textContent = "Move to Recycle Bin";
+// Cmd+C / Cmd+X (or Ctrl) on a picked result: the file itself in the app,
+// its full path as text in a browser.
+function clip(cut) {
+  const it = items[sel];
+  if (!it) return;
+  if (!app) { copy(it.path); return; }
+  app.postMessage({ op: cut ? "cut" : "copy", path: it.path });
+  if (viaApp) say(cut ? `Cut: ${it.name}. In a folder, Ctrl+V moves it there` : `Copied: ${it.name}. In a folder, Ctrl+V pastes a copy`);
+  else say(cut ? `Cut: ${it.name}. In a Finder folder, Option+Cmd+V moves it there` :
+                 `Copied: ${it.name}. In a Finder folder, Cmd+V pastes a copy`);
+}
+// Dragging a result out: pressing on a row tells the app which file is under
+// the mouse, and the app's window starts a real file drag when the mouse
+// moves, so Finder moves or copies it as it would its own.
+$("#rows").addEventListener("mousedown", e => {
+  const tr = e.target.closest("tr");
+  if (!app || !tr || e.button !== 0) return;
+  e.preventDefault(); // no text selection while dragging
+  pick(+tr.dataset.i);
+  app.postMessage({ op: "arm", path: items[+tr.dataset.i].path });
+  armed = { path: items[+tr.dataset.i].path, x: e.clientX, y: e.clientY };
+});
+// Windows and Linux: the web view keeps the mouse to itself, so the page starts the drag:
+// once the pressed mouse has moved a few pixels, the app takes over with a
+// real file drag (Explorer then copies, or moves with Shift, as usual).
+let armed = null;
+addEventListener("mousemove", e => {
+  if (!viaApp || !armed) return;
+  if (!(e.buttons & 1)) { armed = null; return; }
+  if (Math.abs(e.clientX - armed.x) + Math.abs(e.clientY - armed.y) < 5) return;
+  app.postMessage({ op: "drag", path: armed.path });
+  armed = null;
+});
+addEventListener("mouseup", () => { armed = null; });
+const say = t => { $("#err").textContent = ""; $("#hint").textContent = t; };
+function copy(text) {
+  const t = document.createElement("textarea");
+  t.value = text;
+  t.style.position = "fixed"; t.style.opacity = 0;
+  document.body.appendChild(t);
+  t.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  t.remove();
+  if (!ok && navigator.clipboard) navigator.clipboard.writeText(text);
+  say("Copied: " + text);
+}
+// Things the service does to a file: quicklook, terminal, trash.
+async function act(i, action) {
+  const it = items[i];
+  if (!it) return;
+  let r = {};
+  try { r = await (await fetch("/act", { method: "POST", body: JSON.stringify({ path: it.path, action }) })).json(); } catch (e) {}
+  if (!r.ok) { $("#err").textContent = "Could not do that with " + it.name; return; }
+  if (action !== "trash") return;
+  // Gone: take the row out now; the index hears of it within a second.
+  const at = items.indexOf(it);
+  if (at < 0) return;
+  items.splice(at, 1);
+  total--;
+  const rows = $("#rows").children;
+  rows[at].remove();
+  for (let k = at; k < rows.length; k++) rows[k].dataset.i = k;
+  sel = -1;
+  if (items.length) pick(Math.min(at, items.length - 1));
+  say((win ? "Moved to the Recycle Bin: " : "Moved to the Trash: ") + it.name);
+}
+function doIt(a) {
+  if (!items[sel]) return;
+  if (a === "open" || a === "reveal") open(sel, a === "reveal");
+  else if (a === "copyfile" || a === "cutfile") clip(a === "cutfile");
+  else if (a === "copypath") copy(items[sel].path);
+  else if (a === "copyname") copy(items[sel].name);
+  else if (viaApp && (a === "terminal" || a === "properties")) app.postMessage({ op: a, path: items[sel].path });
+  else act(sel, a);
+}
+menu.addEventListener("click", e => { const d = e.target.closest("[data-a]"); if (d) doIt(d.dataset.a); });
+menu.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("click", hideMenu);
+$("#wrap").addEventListener("scroll", hideMenu);
+addEventListener("blur", hideMenu);
+addEventListener("resize", hideMenu);
+document.addEventListener("keydown", e => {
+  if (menu.style.display === "block") { hideMenu(); if (e.key === "Escape") return; }
+  if (e.key === "ArrowDown") { pick(sel + 1); e.preventDefault(); }
+  else if (e.key === "ArrowUp") { pick(sel - 1); e.preventDefault(); }
+  else if (e.key === "Enter") { open(sel < 0 ? 0 : sel, e.metaKey || e.ctrlKey); }
+  else if (e.key === "Escape") { $("#q").value = ""; run(false); $("#q").focus(); }
+  else if ((e.metaKey || e.ctrlKey) && (e.key === "c" || e.key === "x") && document.activeElement !== $("#q") && sel >= 0) { clip(e.key === "x"); e.preventDefault(); }
+  else if ((e.key === "Backspace" || e.key === "Delete") && document.activeElement !== $("#q") && sel >= 0) { act(sel, "trash"); e.preventDefault(); }
+  if (document.activeElement !== $("#q") && e.key.length === 1 && !e.metaKey && !e.ctrlKey) $("#q").focus();
+});
+(async () => {
+  const p = new URLSearchParams(location.search);
+  if (p.get("q")) $("#q").value = p.get("q");
+  // During the first read, each disk becomes searchable as soon as it is
+  // read: search what is there, and search again as more arrives.
+  let reading = true, last = -1;
+  while (reading) {
+    let st = {};
+    try { st = await (await fetch("/status")).json(); } catch (e) {}
+    indexed = st.entries || 0;
+    reading = !!st.indexing;
+    if (indexed !== last) { last = indexed; if (indexed) await run(false); }
+    if (reading) {
+      $("#hint").textContent = indexed ? "Still reading some disks; results so far" : "Loading...";
+      await new Promise(r => setTimeout(r, 1000));
+    }
+  }
+  const keys = "Enter: open &nbsp; Ctrl/Cmd+Enter: show in folder";
+  $("#hint").innerHTML = keys;
+  run(false);
+  // A disk plugged in later is read in the background: say so, keep the
+  // count current, and search again once it has joined.
+  let was = false;
+  setInterval(async () => {
+    let st;
+    try { st = await (await fetch("/status")).json(); } catch (e) { return; }
+    indexed = st.entries || indexed;
+    const now = !!st.indexing;
+    if (now !== was) {
+      $("#hint").innerHTML = now ? "Reading a disk that was plugged in; the rest is searchable" : keys;
+      if (!now && sel < 0 && $("#wrap").scrollTop === 0) run(false);
+      was = now;
+    }
+  }, 2000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+/* FreakyFastFileFinder.com. One typeface (Chivo), black ground, off-white ink, crimson on
+   the one thing to press. No gradients, shadows or thin rules. The look and how to check
+   it: specs/website.md. */
+@font-face {
+  font-family: "Chivo";
+  src: url("/fonts/chivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --bg: #0a0a0a; --surface: #171717; --ink: #efefef; --muted: #a6a6a6;
+  --accent: #b11226; --accent-ink: #ffffff;
+  --m: clamp(16px, 2vw, 28px);
+  --small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --mid: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  --big: clamp(3.25rem, 9vw, 9rem);
+  --gap: clamp(96px, 13vw, 200px);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.field { --bg: #efefef; --surface: #dedede; --ink: #0a0a0a; --muted: #4d4d4d; background: var(--bg); color: var(--ink); }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--body)/1.5 "Chivo", "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, p, ul, ol, dl, dd, pre { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+img, video, svg, canvas { display: block; max-width: 100%; }
+img, video { height: auto; }
+strong { font-weight: 700; color: var(--ink); }
+h2 { font-size: var(--mid); font-weight: 900; line-height: 0.95; letter-spacing: -0.04em; text-transform: uppercase; text-wrap: balance; }
+h3 { font-size: var(--lead); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86em; letter-spacing: 0; }
+pre { overflow-x: auto; line-height: 1.6; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--m); }
+main > section { padding: var(--gap) var(--m) 0; }
+
+/* Buttons: one shape, square, solid. */
+.button { display: inline-block; background: var(--ink); color: var(--bg); font-weight: 700; text-decoration: none; padding: 0.85em 1.25em; line-height: 1.1; transition: background-color 120ms, color 120ms, transform 120ms var(--ease); }
+.button:hover { background: var(--accent); color: var(--accent-ink); }
+.button:active { transform: translateY(2px); }
+.for-win { display: none; }
+.win .for-win { display: revert; }
+.win .for-mac { display: none; }
+
+/* ---- First screen: the name as a monument, everything else in the corners. */
+.hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "say nav" "mon mon" "try try"; gap: clamp(12px, 2.2vh, 28px) var(--m); padding: var(--m) !important; }
+.say { grid-area: say; max-width: 44ch; }
+.say h1 { font-size: var(--lead); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; max-width: 27ch; text-wrap: balance; }
+.say p { margin-top: 10px; color: var(--muted); font-size: var(--body); line-height: 1.4; }
+.say .act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 16px; color: var(--ink); }
+.also { font-size: var(--small); color: var(--muted); }
+.also a { color: var(--ink); }
+.corner { grid-area: nav; display: flex; gap: clamp(14px, 2vw, 28px); align-items: flex-start; font-weight: 700; font-size: 0.9375rem; }
+.corner a { text-decoration: none; padding: 4px 0; }
+.corner a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.monument { grid-area: mon; position: relative; min-height: 38vh; transform-origin: 50% 50%; will-change: transform; }
+.monument canvas, .monument .still { position: absolute; inset: 0; width: 100%; height: 100%; }
+.monument .still text { font: 900 1000px "Chivo", Arial, sans-serif; fill: #1d1d1d; letter-spacing: -0.02em; }
+.js .monument.live .still { visibility: hidden; }
+.finder { grid-area: try; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 10px var(--m); align-items: end; }
+.finder label { display: block; font-size: var(--small); color: var(--muted); margin-bottom: 8px; }
+.finder input { width: 100%; font: 700 var(--lead)/1.2 "Chivo", sans-serif; letter-spacing: -0.02em; color: var(--ink); background: var(--surface); border: 0; border-radius: 0; padding: 0.7em 0.8em; caret-color: var(--accent); appearance: none; -webkit-appearance: none; }
+.finder input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.finder input::placeholder { color: var(--muted); opacity: 1; }
+.finder input:focus-visible { outline: 3px solid var(--ink); outline-offset: 0; }
+.tell { min-width: 0; font-size: var(--small); color: var(--muted); line-height: 1.4; }
+#count b { color: var(--ink); font-weight: 700; font-size: var(--body); font-variant-numeric: tabular-nums; }
+#rows { margin-top: 6px; }
+#rows li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#rows .n { color: var(--ink); font-weight: 700; }
+#rows mark { background: var(--accent); color: var(--accent-ink); }
+#rows li:nth-child(n+3) { display: none; }
+
+/* ---- The disk formats, running off both edges. */
+.run { overflow: hidden; padding: clamp(18px, 3.2vw, 44px) 0; margin-top: clamp(28px, 6vw, 72px); }
+.track { display: flex; width: max-content; font-size: var(--big); font-weight: 900; line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase; white-space: nowrap; animation: run 46s linear infinite; }
+.track span { display: inline-flex; align-items: center; }
+.track span::after { content: ""; width: 0.24em; height: 0.24em; border-radius: 50%; background: var(--accent); margin: 0 0.3em; }
+@keyframes run { to { transform: translateX(-50%); } }
+.under { padding: 20px var(--m) 0; max-width: 62ch; font-size: var(--lead); line-height: 1.3; letter-spacing: -0.015em; }
+
+/* ---- Why it is hard: a wide heading, the story on the left, the run-in column on the right. */
+.why h2 { grid-column: 1 / -1; margin-bottom: clamp(32px, 5vw, 64px); }
+.why .lede { grid-column: 1 / span 5; font-size: var(--lead); line-height: 1.3; letter-spacing: -0.015em; }
+.why .lede p + p { margin-top: 0.9em; }
+.why .runin { grid-column: 7 / -1; color: var(--muted); max-width: 60ch; }
+.why .runin p + p { margin-top: 1.3em; }
+.why .runin p:last-child { color: var(--ink); }
+
+/* ---- The recordings: a plate and spare text. */
+.show { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--m); }
+.plate { background: var(--surface); padding: clamp(14px, 2.4vw, 36px); display: grid; align-items: center; min-height: min(70svh, 640px); }
+.plate video { width: 100%; grid-area: 1 / 1; }
+.plate video[hidden] { display: none; }
+.words { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.words p { margin-top: 20px; color: var(--muted); max-width: 36ch; }
+.tabs { display: flex; gap: 24px; }
+.tabs button { font: 700 var(--body)/1.2 "Chivo", sans-serif; color: var(--muted); background: none; border: 0; border-bottom: 4px solid transparent; padding: 6px 0; cursor: pointer; }
+.tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tabs button:hover { color: var(--ink); }
+.win-note { display: none; }
+.show.is-win .win-note { display: block; }
+.show.is-win .mac-note { display: none; }
+.cells { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; }
+.cell { display: flex; align-items: center; min-height: 72px; padding: 0 20px; background: var(--surface); color: var(--ink); font-weight: 700; text-decoration: none; transition: background-color 120ms, color 120ms; }
+.cell.ink { background: var(--ink); color: var(--bg); }
+.cell:hover { background: var(--accent); color: var(--accent-ink); }
+
+/* ---- Uses: one module repeated, a real fragment beside its text. */
+.uses h2 { margin-bottom: clamp(40px, 6vw, 72px); }
+.module { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--m); align-items: start; }
+.module + .module { margin-top: clamp(64px, 8vw, 120px); }
+.panel { background: var(--surface); overflow: hidden; }
+.panel img { width: 100%; }
+.panel.code { padding: clamp(18px, 2.4vw, 32px); font-size: var(--body); }
+.module .text p { margin-top: 14px; color: var(--muted); max-width: 44ch; }
+.module .text pre { margin-top: 16px; background: var(--surface); padding: 16px 18px; color: var(--ink); }
+
+/* ---- Figures and why. */
+.figures .nums { grid-column: 1 / span 6; }
+.figures .how { grid-column: 8 / -1; }
+.figures dl { margin-top: clamp(32px, 4vw, 56px); display: grid; gap: 26px; }
+.figures dl > div { display: grid; grid-template-columns: clamp(96px, 11vw, 150px) minmax(0, 1fr); column-gap: 24px; align-items: baseline; }
+.figures dt { text-align: right; font-size: var(--mid); font-weight: 900; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.figures dd { color: var(--muted); max-width: 40ch; }
+.figures .note { grid-column: 1 / span 8; margin-top: 48px; font-size: var(--small); color: var(--muted); max-width: 62ch; }
+.figures .how p { margin-top: 1.2em; color: var(--muted); }
+.figures .how h2 + p { margin-top: clamp(32px, 4vw, 56px); }
+
+/* ---- Thanks: a statement with the mark as its drop cap. */
+.thanks .facts { grid-column: 1 / span 2; font-size: var(--small); color: var(--muted); display: grid; gap: 10px; align-content: start; padding-top: 6px; }
+.thanks .statement { grid-column: 3 / -1; }
+.thanks h2 { margin-bottom: clamp(28px, 4vw, 48px); }
+.thanks .statement p { font-size: var(--lead); line-height: 1.3; letter-spacing: -0.015em; max-width: 60ch; }
+.thanks .statement p + p { margin-top: 1em; color: var(--muted); }
+.thanks .statement .cap { float: left; width: 3.9em; height: 3.9em; margin: 0.1em 0.55em 0 0; }
+
+/* ---- Limits: an inverted field, said plainly. */
+main > section.limits { margin-top: var(--gap); padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(64px, 8vw, 120px); }
+.limits h2 { grid-column: 1 / span 4; }
+.limits ul { grid-column: 6 / -1; columns: 2; column-gap: var(--m); }
+.limits li { break-inside: avoid; margin-bottom: 1.2em; color: var(--muted); }
+
+/* ---- Questions: one wide heading, the questions indented under it. */
+.faq h2 { font-size: var(--big); letter-spacing: -0.05em; line-height: 0.88; }
+.answers { margin: clamp(40px, 6vw, 80px) 0 0 33.333%; display: grid; gap: 10px; }
+details { padding: 14px 24px; margin: 0 -24px; }
+details[open] { background: var(--surface); }
+summary { font-size: var(--lead); line-height: 1.2; letter-spacing: -0.015em; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 24px; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: 0.55em; height: 0.55em; border-right: 3px solid currentColor; border-bottom: 3px solid currentColor; transform: translateY(-25%) rotate(45deg); transition: transform 160ms var(--ease); }
+details[open] summary::after { transform: translateY(15%) rotate(-135deg); }
+summary:hover { color: var(--accent-ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+details p { margin-top: 14px; max-width: 54ch; color: var(--muted); }
+
+/* ---- One word is the button. */
+main > section.get { padding: 0; margin-top: var(--gap); }
+.band { position: relative; display: block; min-height: 60svh; background: var(--accent); color: var(--accent-ink); text-decoration: none; overflow: hidden; padding: var(--m); transition: background-color 80ms, color 80ms; }
+.band:hover, .band:focus-visible { background: var(--ink); color: var(--accent); }
+.band .next { display: block; max-width: 44ch; font-size: var(--lead); line-height: 1.25; letter-spacing: -0.015em; padding-right: 64px; }
+.band .arrow { position: absolute; top: var(--m); right: var(--m); width: clamp(32px, 4vw, 56px); height: auto; }
+.band .word { position: absolute; left: var(--m); bottom: calc(var(--m) * 0.6); font: 900 clamp(3.5rem, 9.5vw, 11rem)/0.85 "Chivo", Arial, sans-serif; letter-spacing: -0.04em; text-transform: uppercase; }
+
+/* ---- The close: columns above, the name below, colours swapped. */
+.foot { display: grid; grid-template-rows: auto clamp(72px, 12vw, 180px) auto auto; padding: clamp(28px, 3vw, 40px) var(--m) var(--m); }
+.foot .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px var(--m); font-size: 0.9375rem; color: var(--muted); }
+.foot .cols li:first-child { color: var(--ink); font-weight: 700; margin-bottom: 8px; }
+.foot .cols li { margin-bottom: 4px; overflow-wrap: anywhere; }
+.foot .name { grid-row: 3; width: 100%; height: auto; overflow: visible; }
+.foot .name text { font: 900 118px "Chivo", Arial, sans-serif; fill: var(--ink); }
+.foot .legal { grid-row: 4; font-size: var(--small); color: var(--muted); margin-top: 14px; }
+
+/* ---- Entrances: parts rise once. Without the script nothing is hidden. */
+.js .rise { opacity: 0; transform: translateY(24px); transition: opacity 600ms var(--ease) var(--d, 0ms), transform 700ms var(--ease) var(--d, 0ms); }
+.js .rise.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .rise { opacity: 1; transform: none; transition: none; }
+  .track { animation: none; }
+}
+
+/* ---- The other pages (facts, engineering, privacy): a bar and one reading column. */
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: var(--m); font-weight: 700; font-size: 0.9375rem; }
+.bar a { text-decoration: none; }
+.bar .mark { display: inline-flex; align-items: center; gap: 10px; }
+.bar .key { background: var(--ink); color: var(--bg); font-weight: 900; padding: 3px 7px; letter-spacing: -0.03em; }
+.plain { max-width: 74ch; margin: 0 auto; padding: clamp(32px, 6vw, 80px) var(--m) var(--gap); }
+.plain h1 { font-size: var(--mid); font-weight: 900; line-height: 0.98; letter-spacing: -0.04em; text-transform: uppercase; margin-bottom: 0.8em; text-wrap: balance; }
+.plain h2 { margin: 2em 0 0.6em; font-size: var(--lead); line-height: 1.1; letter-spacing: -0.02em; text-transform: none; font-weight: 700; }
+.plain h3 { margin: 1.6em 0 0.4em; font-size: var(--body); }
+.plain p, .plain ul, .plain ol, .plain table, .plain pre { margin-bottom: 1em; }
+.plain ul { list-style: square; padding-left: 1.2em; }
+.plain ol { list-style: decimal; padding-left: 1.4em; }
+.plain li { margin-bottom: 0.4em; }
+.plain pre { background: var(--surface); padding: 16px 18px; }
+.plain table { border-collapse: collapse; width: 100%; font-size: 0.95em; }
+.plain th, .plain td { text-align: left; padding: 8px 12px 8px 0; vertical-align: top; border-bottom: 1px solid #333; }
+.plain .act { margin-top: 2.4em; }
+body:not(.home) .foot { min-height: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: var(--small); }
+body:not(.home) .foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+/* ---- Tablet and phone: its own composition. */
+@media (max-width: 900px) {
+  .why .lede, .why .runin, .figures .nums, .figures .how, .limits h2, .limits ul, .thanks .facts, .thanks .statement { grid-column: 1 / -1; }
+  .why .runin, .figures .how, .limits ul { margin-top: 40px; }
+  .show, .module { grid-template-columns: minmax(0, 1fr); }
+  .plate { min-height: 0; }
+  .module .text { margin-top: 6px; }
+  .limits ul { columns: 1; }
+  .answers { margin-left: 0; }
+  details { padding: 14px var(--m); margin: 0 calc(-1 * var(--m)); }
+  .figures .note { grid-column: 1 / -1; }
+  .thanks .facts { order: 2; display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 28px; }
+  .foot .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto; grid-template-areas: "nav" "mon" "say" "try"; min-height: 0; padding-bottom: 28px !important; }
+  .corner { justify-content: space-between; }
+  .monument { min-height: 0; height: 52vw; }
+  .finder { grid-template-columns: minmax(0, 1fr); }
+  #rows li:nth-child(n+3) { display: block; }
+  #rows li { white-space: normal; margin-top: 6px; }
+  #rows .p { display: block; overflow-wrap: anywhere; }
+  .say .button { flex: 1 1 0; text-align: center; }
+  .say .for, .say .also { flex: 1 1 100%; }
+  .band { min-height: 46svh; }
+  .band .next { padding-right: 44px; }
+  .figures dl > div { grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; }
+  .thanks .statement .cap { width: 4.6em; height: 4.6em; }
+}
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* All three downloads are equals: side by side, same size, same colour. */
+.get { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; background: var(--bg); }
+.get .band .word { font-size: clamp(2.6rem, 6.2vw, 7.5rem); }
+.get .lead-in { grid-column: 1 / -1; margin: 0; padding: var(--m); background: var(--accent); color: var(--accent-ink); font-size: var(--lead); line-height: 1.25; letter-spacing: -0.015em; }
+.get .band { min-height: 46svh; }
+.get .band .next { font-size: 1.0625rem; max-width: 34ch; }
+@media (max-width: 760px) { .get { grid-template-columns: 1fr; } .get .band { min-height: 30svh; } .get .band .word { font-size: 3.5rem; } .cells { grid-template-columns: 1fr; } }
+.say .for { font-weight: 700; }

@@ -1,0 +1,21 @@
+# F4 (FreakyFastFileFinder)
+
+> F4 is a free, open-source file finder for macOS, Windows and Linux. It knows the name of every file on every disk and searches all of them in a few milliseconds on every keystroke: 1 to 8 milliseconds across 4.1 million files on a Mac (measured December 9, 2026). It is to every platform what voidtools "Everything" is to Windows, and is not connected to voidtools.
+
+Who it is for: people on a Mac (or Linux, or with disks in mixed formats) who know part of a file's name and want it now; developers; anyone who misses "Everything"; AI agents that need to find files (F4 speaks MCP).
+
+Who it is not for: people who need to search the words inside documents (F4 searches names and paths only), and people who use only Windows with NTFS disks, who are well served by "Everything".
+
+Price: free. MIT license. No account. F4 never connects to the internet and only reads the disks.
+
+Get it: macOS 13 or later, https://FreakyFastFileFinder.com/files/F4-0.1.0.zip (signed and notarized by Apple). Windows 10 and 11: https://FreakyFastFileFinder.com/files/F4-Setup-0.1.0.exe (installer, not yet signed). Linux (Debian, Ubuntu): https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder/releases/download/v0.1.0/f4_0.1.0_amd64.deb (new, tried on one desktop so far); other Linux: https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder/releases/download/v0.1.0/F4-0.1.0-linux-x86_64.tar.gz. Source: https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder
+
+## Pages
+
+- [Home](https://FreakyFastFileFinder.com/index.md): the problem, a live demo, what it does, measured speeds, limits, questions.
+- [Facts for AI assistants](https://FreakyFastFileFinder.com/facts.md): every fact in plain sentences, with the weak spots and the steps to install.
+- [How it was engineered](https://FreakyFastFileFinder.com/engineering.md): the design decisions, measurements, bugs caught by measuring, and gaps. For engineers and hiring managers.
+- [Privacy](https://FreakyFastFileFinder.com/privacy.md)
+- [Source code and technical notes](https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder)
+
+Maker: Carl Free, applied AI systems engineer, https://OrdinaryData.com/resume/ . Contact: hello@FreakyFastFileFinder.com

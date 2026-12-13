@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F4: find any file before you finish typing its name (free, Mac and Windows)</title>
+<meta name="description" content="F4 (FreakyFastFileFinder) is a free, open-source file finder for Mac, Windows and Linux. It searches every file name on every disk in a few milliseconds, as you type. Like voidtools &quot;Everything&quot;, on every platform.">
+<link rel="canonical" href="https://freakyfastfilefinder.com/">
+<link rel="alternate" type="text/markdown" href="/index.md">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FreakyFastFileFinder">
+<meta property="og:title" content="F4: find any file before you finish typing its name">
+<meta property="og:description" content="A free file finder for Mac, Windows and Linux. Every file name on every disk, searched in a few milliseconds as you type.">
+<meta property="og:url" content="https://freakyfastfilefinder.com/">
+<meta property="og:image" content="https://freakyfastfilefinder.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/chivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://freakyfastfilefinder.com/#app",
+      "name": "F4 (FreakyFastFileFinder)",
+      "alternateName": ["F4", "FreakyFastFileFinder", "Freaky Fast File Finder"],
+      "description": "A free, open-source file finder for Mac, Windows and Linux. It knows the name of every file on every disk and searches all of them in a few milliseconds on every keystroke.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 13 or later, Windows 10 and 11, Linux (x86-64)",
+      "softwareVersion": "0.1.0",
+      "url": "https://freakyfastfilefinder.com/",
+      "downloadUrl": "https://freakyfastfilefinder.com/files/F4-0.1.0.zip",
+      "license": "https://opensource.org/license/mit",
+      "codeRepository": "https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Person", "name": "Carl Free", "url": "https://ordinarydata.com/resume/" }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "F4 on macOS finding a file among a million files",
+      "description": "A real recording, not sped up: F4 searching about one million system files on a Mac as each letter is typed, ending on freakyfast.txt. Each search takes under 2 milliseconds.",
+      "thumbnailUrl": "https://freakyfastfilefinder.com/media/demo-mac.jpg",
+      "contentUrl": "https://freakyfastfilefinder.com/media/demo-mac.webm",
+      "uploadDate": "2026-12-13"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is F4 really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. F4 is free and open source under the MIT license. There is no paid version, no account and no trial." } },
+        { "@type": "Question", "name": "Is there an \"Everything\" for Mac?", "acceptedAnswer": { "@type": "Answer", "text": "That is what F4 is for. It gives a Mac the same instant file-name search that voidtools \"Everything\" gives Windows. It is not a copy and is not connected to voidtools." } },
+        { "@type": "Question", "name": "Does F4 search inside files?", "acceptedAnswer": { "@type": "Answer", "text": "No. F4 searches file and folder names and paths, not the words inside documents. Spotlight searches inside documents." } },
+        { "@type": "Question", "name": "Does F4 send my file names anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. F4 never connects to the internet. The list of names stays in one file on your own computer." } },
+        { "@type": "Question", "name": "Can F4 change or delete my files?", "acceptedAnswer": { "@type": "Answer", "text": "F4 only reads. The one exception is Move to Trash, which happens only when you choose it, and can be undone from the Trash." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="home">
+
+<main>
+
+<section class="hero" id="top">
+  <div class="say">
+    <h1>Find any file before you finish typing its name.</h1>
+    <p>F4 is a free file finder for Mac, Windows and Linux. It knows the name of every file on every disk you own, and searches all of them on every letter you type.</p>
+    <p class="act">
+      <span class="for">Download for</span>
+      <a class="button" href="/files/F4-0.1.0.zip" download>Mac</a>
+      <a class="button" href="/files/F4-Setup-0.1.0.exe" download>Windows</a>
+      <a class="button" href="https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder/releases/download/v0.1.0/f4_0.1.0_amd64.deb">Linux</a>
+      <span class="also">Free, for all three.</span>
+    </p>
+  </div>
+  <nav class="corner" aria-label="Site">
+    <a href="#why">Why</a>
+    <a href="#proof">Proof</a>
+    <a href="#faq">Questions</a>
+    <a href="https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder">Source</a>
+  </nav>
+
+  <div class="monument" aria-hidden="true">
+    <svg class="still" viewBox="0 0 1330 700" preserveAspectRatio="xMidYMid meet" focusable="false"><text x="665" y="693" text-anchor="middle">F4</text></svg>
+    <canvas id="wall"></canvas>
+  </div>
+
+  <div class="finder" id="try">
+    <div class="ask">
+      <label for="q">Those letters are made of 490,452 real file names. Type here to search them.</label>
+      <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Try: wallpaper" disabled>
+    </div>
+    <div class="tell">
+      <p id="count">An example of the results for "wallpaper". With scripts on, the letters above are live.</p>
+      <ol id="rows" aria-live="polite">
+        <li><span class="n"><mark>wallpaper</mark>-dark.jpg</span> <span class="p">/System/Library/CoreServices/StageManagerOnboarding.app/Contents/Resources/</span></li>
+        <li><span class="n"><mark>wallpaper</mark>.jpg</span> <span class="p">/System/Library/CoreServices/StageManagerOnboarding.app/Contents/Resources/</span></li>
+        <li><span class="n"><mark>Wallpaper</mark>Agent.app/</span> <span class="p">/System/Library/CoreServices/</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="run field" aria-label="Disk formats F4 reads: APFS, NTFS, exFAT, FAT32, ext4, XFS, Btrfs, HFS+ and network folders">
+  <div class="track" aria-hidden="true">
+    <span>APFS</span><span>NTFS</span><span>exFAT</span><span>FAT32</span><span>ext4</span><span>XFS</span><span>Btrfs</span><span>HFS+</span><span>Network folders</span>
+    <span>APFS</span><span>NTFS</span><span>exFAT</span><span>FAT32</span><span>ext4</span><span>XFS</span><span>Btrfs</span><span>HFS+</span><span>Network folders</span>
+  </div>
+</div>
+<p class="under">Every kind of disk you own: the built-in one, external drives, USB sticks, memory cards, network folders. Nothing to set up and no folders to pick. F4 reads them all, once, usually in seconds, and each disk is searchable the moment it is read.</p>
+
+<section class="why grid" id="why">
+  <h2>Why is finding a file still so hard?</h2>
+  <div class="lede">
+    <p>You saved it last Tuesday. You remember half the name. So you ask your computer, the machine that put the file on the disk in the first place, where it is.</p>
+    <p>And you wait. Then you do what people did in 1995: open folders, one at a time, and look.</p>
+    <p>The absurd part is that your computer has known the name of every file all along. It simply cannot say them fast enough.</p>
+  </div>
+  <div class="runin">
+    <p><strong>Windows file search</strong> crawls, and when it finally finishes, the file you wanted is often not in the list. For most people it simply does not work.</p>
+    <p><strong>Mac Spotlight</strong> answers with a web search, two emails and a dictionary entry. It guesses what you mean, skips whole kinds of files, and a plain file by name is harder than it should be.</p>
+    <p><strong>The Linux find command</strong> is great if you are close to an expert and remember its switches. Even then it walks the whole disk every time, so you still wait.</p>
+    <p><strong>Other "instant" finders</strong> make you do the work first: you tell them which folders to index, and then the indexing takes a geologically long time.</p>
+    <p><strong>One program finds files instantly:</strong> voidtools "Everything". But it works only on Windows, and it is instant only on NTFS. It probably will not be instant on your external drive or your USB stick, and it definitely will not work on a Mac or on Linux.</p>
+    <p><strong>F4 is that instant search for everybody.</strong> It reads every name once, and answers each keystroke by checking every single one. There is no "searching...". The list is already there when your finger comes off the key.</p>
+  </div>
+</section>
+
+<section class="show" id="proof">
+  <div class="plate">
+    <video id="clip" src="/media/demo-mac.webm" poster="/media/demo-mac.jpg" width="960" height="540" muted loop playsinline preload="metadata" data-play-in-view aria-label="F4 on a Mac: typing wallpaper, ext:heic, python and freakyfast, the list changing on every letter"></video>
+    <video id="clip-win" src="/media/demo-windows.webm" poster="/media/demo-windows.jpg" width="982" height="632" muted loop playsinline preload="none" data-play-in-view aria-label="F4 on Windows: typing wallpaper, ext:dll, notepad and freakyfast.txt"></video>
+  </div>
+  <div class="words">
+    <div class="tabs" role="group" aria-label="Which recording">
+      <button type="button" aria-pressed="true" data-clip="clip">On a Mac</button>
+      <button type="button" aria-pressed="false" data-clip="clip-win">On Windows</button>
+    </div>
+    <div>
+      <h2>A real recording, not sped up</h2>
+      <p class="mac-note">A Mac, about one million system files, each search under 2 milliseconds. The counter at the bottom of the window is the real time taken.</p>
+      <p class="win-note">The Windows app on an older PC: 208 thousand files, each search 3 to 15 milliseconds.</p>
+    </div>
+    <div class="cells">
+      <a class="cell ink" href="/files/F4-0.1.0.zip" download>Download for Mac</a>
+      <a class="cell ink" href="/files/F4-Setup-0.1.0.exe" download>Download for Windows</a>
+      <a class="cell ink" href="https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder/releases/download/v0.1.0/f4_0.1.0_amd64.deb">Download for Linux</a>
+    </div>
+  </div>
+</section>
+
+<section class="uses" id="use">
+  <h2>Found. Now use it.</h2>
+  <div class="module">
+    <div class="panel"><img src="/img/right-click.webp" width="1300" height="680" loading="lazy" alt="F4's results with the right-click menu open on freakyfast.txt: Open, Open containing folder, Copy full path, Copy name, Quick Look, Open in Terminal, Move to Trash"></div>
+    <div class="text">
+      <h3>Enter opens it. Or drag it out.</h3>
+      <p>Finding the file is half the job. Press Enter and it opens. Drag it out of the list into a folder, an email or a chat window, and it is there.</p>
+      <p>Copy it, copy its path, peek at it, open a terminal in its folder, show it in Finder or Explorer. You never leave the list to go looking for the thing you just found.</p>
+    </div>
+  </div>
+  <div class="module">
+    <div class="panel"><img src="/img/search-language.webp" width="1920" height="400" loading="lazy" alt="F4 searching for ext:heic;jpg wallpaper: four pictures found among 1,043,441 items in 0.6 milliseconds"></div>
+    <div class="text">
+      <h3>Say exactly what you mean</h3>
+      <p>Plain words work. When you want more, there is a small search language.</p>
+<pre><code>ext:jpg;png holiday    only pictures
+invoice !draft         not the drafts
+"budget notes"         the exact phrase
+src/ main.rs           match the folder too
+regex:^img_\d+         for the brave</code></pre>
+    </div>
+  </div>
+  <div class="module">
+    <div class="panel"><img src="/media/demo-windows.jpg" width="982" height="632" loading="lazy" alt="The F4 window on Windows 11 showing search results"></div>
+    <div class="text">
+      <h3>The same reflex on every computer</h3>
+      <p>A menu bar app on the Mac. A tray app on Windows that opens with Ctrl+Alt+F from anywhere. A command line on all three systems that answers before the Enter key comes back up.</p>
+      <p>Saved a second ago? It is in the list. New, renamed and deleted files show up without you doing anything.</p>
+    </div>
+  </div>
+  <div class="module">
+    <div class="panel code">
+<pre><code>$ f4 invoice 2026
+/Users/you/Documents/2026/invoice-march.pdf
+/Users/you/Documents/2026/invoice-april.pdf
+
+$ f4 serve
+{"port": 53210, "pid": 4711,
+ "url": "http://127.0.0.1:53210/",
+ "mcp": "http://127.0.0.1:53210/mcp"}</code></pre>
+    </div>
+    <div class="text">
+      <h3>Your AI agent stops wandering</h3>
+      <p>An AI agent looking for a file usually crawls folder after folder, burning time and tokens. F4 speaks MCP (the way AI agents call tools), so the agent asks once and gets the answer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="figures grid" id="numbers">
+  <div class="nums">
+    <h2>Measured, not promised</h2>
+    <dl>
+      <div><dt>1 to 8</dt><dd>milliseconds to search 4.1 million files, on every keystroke.</dd></div>
+      <div><dt>36</dt><dd>milliseconds to load the saved list when the computer starts.</dd></div>
+      <div><dt>24</dt><dd>seconds for the first read of a whole Mac. Once.</dd></div>
+      <div><dt>0.4</dt><dd>seconds to catch up on everything that changed while F4 was off.</dd></div>
+      <div><dt>0</dt><dd>dollars, accounts, trials or connections to the internet.</dd></div>
+    </dl>
+  </div>
+  <div class="how">
+    <h2>Why it is this fast</h2>
+    <p><strong>It reads the directories the fastest way possible for each disk format.</strong> All disks are read at the same time, so a fast disk never waits for a slow one.</p>
+    <p><strong>Each keystroke checks every name.</strong> There is nothing to rebuild when files change, and checking them all is simply faster than the screen can redraw.</p>
+    <p>One small program, written in Rust, does all of it, the same on all three systems. The decisions, the measurements and the bugs that measuring caught are in <a href="/engineering.html">how it was engineered</a>.</p>
+  </div>
+  <p class="note">Measured on a Mac with 4.1 million files, December 9, 2026. Every speed on this page is a measurement, with the machine and the file count beside it. The methods and the weak spots are <a href="https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder/blob/main/specs/file-systems.md">written down in the open</a>.</p>
+</section>
+
+<section class="thanks grid" id="everything">
+  <ul class="facts">
+    <li>Free and open source, MIT license</li>
+    <li>Mac, Windows and Linux</li>
+    <li>It only reads your files</li>
+  </ul>
+  <div class="statement">
+    <h2>With thanks to "Everything"</h2>
+    <p><svg class="cap" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" fill="#b11226"/><text x="50" y="72" text-anchor="middle" font-family="Chivo, Arial, sans-serif" font-weight="900" font-size="62" letter-spacing="-3" fill="#fff">F4</text></svg>If you have used voidtools "Everything" on Windows, you already know this feeling. You type three letters, the file is just there, and every other file search is ruined forever. It is one of the best pieces of software ever written.</p>
+    <p>F4 exists to take that feeling everywhere: every platform, every disk format. It is not a copy and is not connected to voidtools. It is written from nothing, by an admirer. If you live on Windows with ordinary Windows disks, "Everything" is still wonderful, and you should use it.</p>
+    <p>We've made "Everything" available everywhere, all the time.</p>
+  </div>
+</section>
+
+<section class="limits field grid" id="limits">
+  <h2>What it does not do</h2>
+  <ul>
+    <li><strong>It does not search inside files.</strong> Names and paths only. For the words inside a document, Spotlight is the tool.</li>
+    <li><strong>The Mac app has no keyboard shortcut yet</strong> to open it from anywhere. It lives in the menu bar; click it.</li>
+    <li><strong>macOS will ask permission</strong> as the first read reaches your Desktop, Documents and similar folders. Full Disk Access in System Settings stops the questions.</li>
+    <li><strong>The Windows app is new</strong> and not yet signed. Windows will warn about an unknown publisher when you run the installer: choose More info, then Run anyway.</li>
+    <li><strong>The Linux app is brand new</strong> (December 2026) and has been tried on one desktop so far. On Linux, a new file can take up to 30 seconds to show.</li>
+    <li><strong>Camera cards and network folders update more slowly</strong>: they are checked every so often instead of the moment a file changes.</li>
+  </ul>
+</section>
+
+<section class="faq" id="faq">
+  <h2>Questions</h2>
+  <div class="answers">
+    <details><summary>Is F4 really free?</summary><p>Yes. Free and open source, under the MIT license. No paid version, no account, no trial.</p></details>
+    <details><summary>Is there an "Everything" for Mac?</summary><p>That is what F4 is for: the same instant file-name search, on a Mac. It is not a copy and is not connected to voidtools.</p></details>
+    <details><summary>How is it different from Spotlight?</summary><p>Spotlight guesses what you want from apps, documents, mail and the web. F4 does one thing: it shows every file whose name matches, at once, and lets nothing else in.</p></details>
+    <details><summary>Does it send my file names anywhere?</summary><p>No. F4 never connects to the internet. The list stays in one file on your own computer.</p></details>
+    <details><summary>Can it change or delete my files?</summary><p>It only reads. The one exception is Move to Trash, only when you choose it, and the Trash can undo it.</p></details>
+    <details><summary>Is it safe to run?</summary><p>The Mac app is signed with an Apple Developer ID and checked by Apple (notarized). The whole source is public, so anyone can read exactly what it does.</p></details>
+    <details><summary>How do I get it on Windows or Linux?</summary><p>Windows 10 and 11: <a href="/files/F4-Setup-0.1.0.exe" download>download the installer</a> and run it. It is not signed yet, so Windows warns about an unknown publisher: choose More info, then Run anyway. Linux (64-bit Intel or AMD): Debian, Ubuntu and their relatives, <a href="https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder/releases/download/v0.1.0/f4_0.1.0_amd64.deb">download the .deb</a> and install it with <code>sudo apt install ./f4_0.1.0_amd64.deb</code>; any other, <a href="https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder/releases/download/v0.1.0/F4-0.1.0-linux-x86_64.tar.gz">download the .tar.gz</a>, unpack it and run F4. The app is new and has been tried on one desktop so far. Ctrl+Alt+F brings the window up; where that does nothing, bind a key of your own to F4.</p></details>
+    <details><summary>How do I remove it?</summary><p>On a Mac, quit it from the menu bar and drag F4 to the Trash. Its saved list is one folder, FreakyFastFileFinder, in your Library's Caches folder. On Windows, uninstall it from Installed apps in Settings.</p></details>
+    <details><summary>Why the name?</summary><p>Freaky Fast File Finder: four Fs.</p></details>
+    <details><summary>Who made it?</summary><p><a href="https://ordinarydata.com/resume/?s=f4-site">Carl Free</a>, an engineer who builds private, production-grade AI systems, and who missed "Everything" on his Mac badly enough to write this. He is looking for his next role; <a href="/engineering.html">how F4 was engineered</a> is the long answer.</p></details>
+  </div>
+</section>
+
+<section class="get" id="download" aria-label="Download F4">
+  <p class="lead-in">Your computer already knows where every file is. Now it can tell you. Download F4 for:</p>
+  <a class="band" href="/files/F4-0.1.0.zip" download>
+    <span class="next">macOS 13 or later. 2.2 MB, signed and checked by Apple. No account.</span>
+    <svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 38 10M16 10h22v22" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+    <span class="word">Mac</span><span class="sr"> download</span>
+  </a>
+  <a class="band" href="/files/F4-Setup-0.1.0.exe" download>
+    <span class="next">Windows 10 and 11. A 2.9 MB installer, not signed yet (choose More info, then Run anyway). No account.</span>
+    <svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 38 10M16 10h22v22" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+    <span class="word">Windows</span><span class="sr"> download</span>
+  </a>
+  <a class="band" href="https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder/releases/download/v0.1.0/f4_0.1.0_amd64.deb">
+    <span class="next">Debian, Ubuntu and relatives: a 1.1 MB .deb. Others: the .tar.gz under Questions. New, tried on one desktop so far. No account.</span>
+    <svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 38 10M16 10h22v22" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+    <span class="word">Linux</span><span class="sr"> download</span>
+  </a>
+</section>
+
+</main>
+
+<footer class="foot field">
+  <div class="cols">
+    <ul><li>Get F4</li><li><a href="/files/F4-0.1.0.zip" download>Mac (macOS 13 or later)</a></li><li><a href="/files/F4-Setup-0.1.0.exe" download>Windows 10 and 11</a></li><li><a href="https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder/releases/download/v0.1.0/f4_0.1.0_amd64.deb">Linux (.deb)</a></li><li><a href="https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder/releases/download/v0.1.0/F4-0.1.0-linux-x86_64.tar.gz">Linux (.tar.gz)</a></li></ul>
+    <ul><li>Read</li><li><a href="/engineering.html">How it was engineered</a></li><li><a href="/facts.html">Facts for AI assistants</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+    <ul><li>Source</li><li><a href="https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder">GitHub</a></li><li><a href="https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder/blob/main/LICENSE">MIT license</a></li><li><a href="https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder/releases/latest">All downloads</a></li></ul>
+    <ul><li>Write</li><li><a href="mailto:hello@FreakyFastFileFinder.com">hello@FreakyFastFileFinder.com</a></li><li>Made by <a href="https://ordinarydata.com/resume/?s=f4-site">Carl Free</a></li></ul>
+  </div>
+  <svg class="name" viewBox="0 0 1000 96" role="img" aria-label="FreakyFastFileFinder"><text x="500" y="92" text-anchor="middle" textLength="996" lengthAdjust="spacingAndGlyphs">FREAKYFASTFILEFINDER</text></svg>
+  <p class="legal">F4, a freaky fast file finder. 2026. The typeface is Chivo, under the SIL Open Font License.</p>
+</footer>
+
+<script src="/site.js" defer></script>
+</body>
+</html>
