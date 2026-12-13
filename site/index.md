@@ -134,7 +134,7 @@ If you have used voidtools "Everything" on Windows, you already know this feelin
 
 F4 exists to take that feeling everywhere: every platform, every disk format. It is not a copy and is not connected to voidtools. It is written from nothing, by an admirer. If you live on Windows with ordinary Windows disks, "Everything" is still wonderful, and you should use it.
 
-We've made "Everything" available everywhere, all the time.
+"Everything" is now available everywhere, all the time.
 
 ## What it does not do
 
