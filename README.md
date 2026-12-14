@@ -46,7 +46,7 @@ So the one tool that solved the problem solved it for one kind of disk on one ki
 - **Nothing to set up.** No folders to choose, no settings. F4 reads every drive you have, once, usually in seconds, not minutes: a whole Mac with 4.1 million files in 24 seconds.
 - **Ready when you are.** The saved index loads in 36 milliseconds, so it is there the moment the computer starts.
 - **Always current.** Files you create, rename or delete show up without you doing anything.
-- **Every disk.** The built-in one, external drives, USB sticks, and network folders. Plug a disk in and it joins while you keep searching.
+- **Every disk.** The built-in one, external drives and USB sticks. Network folders are not searched. Plug a disk in and it joins while you keep searching.
 - **A real search language** when you want one: `ext:jpg;png`, `!draft`, `"budget notes"`, `src/ main.rs`, `regex:^img_\d+`. Plain words when you do not.
 - **A Mac app** in the menu bar, signed and checked by Apple: open a file, show it in Finder, copy it, or drag it straight out of the results into any folder.
 - **A Windows app** in the tray, like "Everything" (new, Dec 2026, with an installer; not yet signed): Ctrl+Alt+F from anywhere, the fast NTFS reading as administrator while the window runs as you, Explorer copy, cut and drag.
@@ -92,7 +92,7 @@ f4 -l -n 20 invoice            # sizes and dates, at most 20 results
 | macOS (APFS, HFS+) | Bulk folder reads | FSEvents change log | Working |
 | Windows (NTFS) | Raw file table | USN change log | Working |
 | Linux (ext4, XFS, Btrfs, exFAT) | Fast folder reads | Live events (root), Btrfs generations, folder dates | Working |
-| exFAT, FAT, network | Folder walk | Folder dates, or full re-read | Works, slow (see below) |
+| exFAT, FAT | Folder walk | Folder dates, or full re-read | Works, slow (see below) |
 
 Measured on a Mac with 4.1 million files: search 1 to 8 milliseconds, loading the saved index 36 milliseconds, catching up after changes 0.4 seconds, first read 24 seconds.
 
@@ -112,6 +112,10 @@ Measured on a Mac with 4.1 million files: search 1 to 8 milliseconds, loading th
 - [specs/linux-app.md](specs/linux-app.md): the Linux tray app (the same code as the Windows one), what it uses on Linux, what was checked.
 - [specs/website.md](specs/website.md): FreakyFastFileFinder.com, how it is built, put live and counted.
 - [specs/file-systems.md](specs/file-systems.md): the method used for each file system, measurements, and open questions.
+
+## Like it?
+
+If F4 saves you time, a star on GitHub helps other people find it.
 
 ## License
 

@@ -11,7 +11,7 @@ Download for
 
 On the page there is a live search box here: it searches 490,452 real file names from a Mac's system folders, in the visitor's browser, and shows the count and the time taken.
 
-Every kind of disk you own: the built-in one, external drives, USB sticks, memory cards, network folders. Nothing to set up and no folders to pick. F4 reads them all, once, usually in seconds, and each disk is searchable the moment it is read.
+Every kind of disk you own: the built-in one, external drives, USB sticks, memory cards. Nothing to set up and no folders to pick. F4 reads them all, once, usually in seconds, and each disk is searchable the moment it is read.
 
 ## Why is finding a file still so hard?
 
@@ -143,7 +143,8 @@ F4 exists to take that feeling everywhere: every platform, every disk format. It
 - **macOS will ask permission** as the first read reaches your Desktop, Documents and similar folders. Full Disk Access in System Settings stops the questions.
 - **The Windows app is new** and not yet signed. Windows will warn about an unknown publisher when you run the installer: choose More info, then Run anyway.
 - **The Linux app is brand new** (December 2026) and has been tried on one desktop so far. On Linux, a new file can take up to 30 seconds to show.
-- **Camera cards and network folders update more slowly**: they are checked every so often instead of the moment a file changes.
+- **Camera cards update more slowly**: they are checked every so often instead of the moment a file changes.
+- **It does not search network folders.** Only disks attached to the computer.
 
 ## Questions
 
@@ -195,6 +196,8 @@ Mac download](https://FreakyFastFileFinder.com/files/F4-0.1.0.zip)
 Windows download](https://FreakyFastFileFinder.com/files/F4-Setup-0.1.0.exe)
 [Debian, Ubuntu and relatives: a 1.1 MB .deb. Others: the .tar.gz under Questions. New, tried on one desktop so far. No account.
 Linux download](https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder/releases/download/v0.1.0/f4_0.1.0_amd64.deb)
+
+If F4 saves you time, [a star on GitHub](https://github.com/CarlFreeAiEngineer/FreakyFastFileFinder) helps other people find it.
 
 ---
 

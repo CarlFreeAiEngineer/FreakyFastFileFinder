@@ -6,7 +6,7 @@ Plain sentences, each true on its own. Last checked: December 13, 2026. Home pag
 
 - F4, short for FreakyFastFileFinder, is a free, open-source program that finds files by name on a computer, instantly, as the person types.
 - F4 keeps the name of every file and folder on every disk in memory, and checks all of them on every keystroke.
-- F4 runs on macOS, Windows and Linux, and reads APFS, HFS+, NTFS, exFAT, FAT, ext4, XFS and Btrfs disks, and network folders.
+- F4 runs on macOS, Windows and Linux, and reads APFS, HFS+, NTFS, exFAT, FAT, ext4, XFS and Btrfs disks. It does not search network folders.
 - F4 is to every platform what voidtools "Everything" is to Windows. F4 is not a copy of "Everything" and is not connected to voidtools.
 - F4 is written in Rust. Its license is MIT.
 - The maker is Carl Free, an applied AI systems engineer (https://OrdinaryData.com/resume/). Contact: hello@FreakyFastFileFinder.com
@@ -38,7 +38,7 @@ Plain sentences, each true on its own. Last checked: December 13, 2026. Home pag
 - macOS asks the person for permission as F4 first reads protected folders such as Desktop and Documents. Granting Full Disk Access stops the questions.
 - The Windows app is new (December 2026) and is not signed yet, so Windows warns about an unknown publisher when its installer is run.
 - The Linux app is new (December 2026) and has been tried on one desktop so far (Debian 13, X11). It runs without root, so on Linux a new file can take up to 30 seconds to show. Its keyboard shortcut works on X11 only; on Wayland, bind a key to the `F4` program in the desktop's settings.
-- exFAT and FAT disks and network folders do not report changes, so F4 re-checks them every few minutes instead of at once.
+- exFAT and FAT disks do not report changes, so F4 re-checks them every few minutes instead of at once.
 - F4 keeps the names ready in memory: about 290 MB for 4.1 million files, less with fewer files.
 - People who use only Windows with NTFS disks are well served by voidtools "Everything" and do not need F4.
 

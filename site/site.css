@@ -242,6 +242,8 @@ body:not(.home) .foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .get .band .word { font-size: clamp(2.6rem, 6.2vw, 7.5rem); }
 .get .lead-in { grid-column: 1 / -1; margin: 0; padding: var(--m); background: var(--accent); color: var(--accent-ink); font-size: var(--lead); line-height: 1.25; letter-spacing: -0.015em; }
 .get .band { min-height: 46svh; }
+.get .star { grid-column: 1 / -1; margin: 0; padding: var(--m); background: var(--surface); color: var(--muted); font-size: var(--body); }
+.get .star a { color: var(--ink); }
 .get .band .next { font-size: 1.0625rem; max-width: 34ch; }
 @media (max-width: 760px) { .get { grid-template-columns: 1fr; } .get .band { min-height: 30svh; } .get .band .word { font-size: 3.5rem; } .cells { grid-template-columns: 1fr; } }
 .say .for { font-weight: 700; }
