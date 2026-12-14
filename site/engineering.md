@@ -85,4 +85,4 @@ F4 was built in days, not months, by one engineer directing AI coding agents. He
 
 ## The engineer
 
-[Carl Free](https://ordinarydata.com/resume/?s=f4-eng) builds private, production-grade AI systems: lower cost, local inference, software that runs on every platform, and old systems made new. He is looking for his next role as an applied AI systems engineer. hello@FreakyFastFileFinder.com
+[Carl Free](https://ordinarydata.com/resume/?s=f4-eng) builds private, production-grade AI systems: lower cost, local inference, software that runs on every platform, and old systems made new. hello@FreakyFastFileFinder.com

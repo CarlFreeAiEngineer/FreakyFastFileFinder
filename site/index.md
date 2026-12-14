@@ -186,7 +186,7 @@ Freaky Fast File Finder: four Fs.
 
 Who made it?
 
-[Carl Free](https://ordinarydata.com/resume/?s=f4-site), an engineer who builds private, production-grade AI systems, and who missed "Everything" on his Mac badly enough to write this. He is looking for his next role; [how F4 was engineered](https://FreakyFastFileFinder.com/engineering.html) is the long answer.
+[Carl Free](https://ordinarydata.com/resume/?s=f4-site), an engineer who builds private, production-grade AI systems, and who missed "Everything" on his Mac badly enough to write this. [How F4 was engineered](https://FreakyFastFileFinder.com/engineering.html) is the long answer.
 
 Your computer already knows where every file is. Now it can tell you. Download F4 for:
 
